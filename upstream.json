@@ -1,0 +1,51 @@
+[
+  {
+    "name": "fmz200/blockAds.module",
+    "upstream": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/blockAds.module",
+    "path": "mirror/blockAds.module",
+    "source": "fmz200/wool_scripts (Surge)",
+    "bytes": 455735
+  },
+  {
+    "name": "fmz200/coolapk.js",
+    "upstream": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/coolapk.js",
+    "path": "mirror/scripts/coolapk.js",
+    "source": "fmz200/wool_scripts (Scripts)",
+    "bytes": 2473
+  },
+  {
+    "name": "kokoryh/12306.js",
+    "upstream": "https://raw.githubusercontent.com/kokoryh/Script/master/js/12306.js",
+    "path": "mirror/scripts/12306.js",
+    "source": "kokoryh/Script",
+    "bytes": 357
+  },
+  {
+    "name": "app2smile/bilibili.sgmodule",
+    "upstream": "https://raw.githubusercontent.com/app2smile/rules/master/module/bilibili.sgmodule",
+    "path": "mirror/app2smile-bilibili.sgmodule",
+    "source": "app2smile/rules",
+    "bytes": 984
+  },
+  {
+    "name": "app2smile/adsense.sgmodule",
+    "upstream": "https://raw.githubusercontent.com/app2smile/rules/master/module/adsense.sgmodule",
+    "path": "mirror/app2smile-adsense.sgmodule",
+    "source": "app2smile/rules",
+    "bytes": 578
+  },
+  {
+    "name": "GetSomeFries/General.sgmodule",
+    "upstream": "https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/sgmodule/General.sgmodule",
+    "path": "mirror/GetSomeFries-General.sgmodule",
+    "source": "VirgilClyne/GetSomeFries",
+    "bytes": 2818
+  },
+  {
+    "name": "GetSomeFries/HTTPDNS.Block.sgmodule",
+    "upstream": "https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/sgmodule/HTTPDNS.Block.sgmodule",
+    "path": "mirror/GetSomeFries-HTTPDNS.Block.sgmodule",
+    "source": "VirgilClyne/GetSomeFries",
+    "bytes": 10878
+  }
+]
