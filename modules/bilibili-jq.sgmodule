@@ -1,0 +1,15 @@
+#!name=DMIT 哔哩哔哩去广告（jq 版，结构容错）
+#!desc=2026-12-03：替代 app2smile 的 bilibili-json.js。原脚本依赖 body.data / body.data.top 存在，B站接口改版后这两个断言失败并持续弹通知；本模块改用 jq，字段不存在时原样放行，不报错、不弹通知。
+# 背景证据：app2smile/rules/js/bilibili-json.js 有 4 处 $notification.post("…字段错误")
+#   if (!body.data) → post(url, "data字段错误")
+#   if (!body.data.top) → post('tab', "top字段错误")
+# 该仓库最后推送 2026-03-04，已落后于当前 B站版本。
+
+[Body Rewrite]
+# 开屏：splash/list 与 splash/show，清空 list/show 并把 max_time 归零
+http-response-jq ^https?:\/\/app\.bilibili\.com\/x\/v2\/splash\/(?:list|show) 'if type == "object" then (if (.data | type) == "object" then (.data |= ((if (.list | type) == "array" then .list = [] else . end) | (if (.show | type) == "array" then .show = [] else . end) | (if (.max_time | type) == "number" then .max_time = 0 else . end))) else . end) else . end'
+# 首页顶部/底部 tab：存在才清空
+http-response-jq ^https?:\/\/app\.bilibili\.com\/x\/resource\/show\/tab\/v2 'if type == "object" and (.data | type) == "object" then .data |= ((if (.top | type) == "array" then .top = [] else . end) | (if (.bottom | type) == "array" then .bottom = [] else . end)) else . end'
+
+[MITM]
+hostname = %APPEND% app.bilibili.com
