@@ -28,6 +28,20 @@
 
 把 `...` 换成 `https://raw.githubusercontent.com/iydjjjjjj/clash-modules`。
 
+
+## 单 App 模块（2026-12-03 全网比对后新增）
+
+| 模块 | 链接 | 覆盖 |
+| --- | --- | --- |
+| 酷安 Plus | `.../main/modules/coolapk-plus.sgmodule` | 开屏 main/init、首页 indexV8、信息流 dataList、帖子详情与评论、热搜置空、链接跳转还原 |
+| 漫步者 Edifier Connect | `.../main/modules/edifier.sgmodule` | 唯一公开规则：走马灯公告接口 |
+
+## 全量开屏合集（可选，覆盖上百个 App）
+
+`.../main/mirror/gys619-StartUpAds.sgmodule`（72 KB / 438 个主机，含酷安、携程、12306、汽车之家、漫步者）
+
+代价：438 个域名全部解密。只想解决个别 App 时用上面的单 App 模块。
+
 ## 同步机制
 
 - `upstream.json`：上游 URL → 本地路径的清单，改这里就能增减同步项。

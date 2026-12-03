@@ -1,5 +1,5 @@
 #!name=DMIT 五应用去广告 v2（网盘/携程/12306/汽车之家）
-#!desc=v2 2026-12-03：按 clash.md 模块语法校核后修正；网盘补 3 条活动/广告接口；汽车之家移除两条疑似核心接口；Map Local 去掉未文档化的 data-type。Edifier Connect 全网无现成规则。
+#!desc=v3 2026-12-03：按 clash.md 模块语法校核后修正；网盘补 3 条活动/广告接口；汽车之家移除两条疑似核心接口；Map Local 去掉未文档化的 data-type。Edifier Connect 加入唯一公开规则（admin-app.edifier.com 走马灯）。携程 tripAds 改为 soa2/\d+/ 版本无关匹配。
 # 规则来源 fmz200/wool_scripts blockAds.module（push 2026-11-28）
 # 网盘活动接口来源 kokoryh/Script Surge/module/main.sgmodule（push 2026-08-09）
 # 12306 脚本来源 kokoryh/Script js/12306.js
@@ -50,8 +50,10 @@ DOMAIN,mobads-pre-config.cdn.bcebos.com,REJECT
 ^https?:\/\/issuecdn\.baidupcs\.com\/issue\/netdisk\/ts_ad\/ data-type=text data=" " status-code=200
 ^https?:\/\/mobads-pre-config\.cdn\.bcebos\.com\/preload\.php data-type=text data=" " status-code=200
 # 携程：开屏 tripAds 三个版本都返回空
-^https?:\/\/m\.ctrip\.com\/restapi\/soa2\/13916\/json\/tripAds data-type=text data=" " status-code=200
-^https?:\/\/m\.ctrip\.com\/restapi\/soa2\/13916\/scjson\/tripAds data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/m\.ctrip\.com\/restapi\/soa2\/\d+\/json\/tripAds data-type=text data=" " status-code=200
+^https?:\/\/m\.ctrip\.com\/restapi\/soa2\/\d+\/scjson\/tripAds data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# 漫步者 Edifier Connect：走马灯公告接口（全网唯一公开规则）
+^https?:\/\/admin-app\.edifier\.com\/edifier_provider\/public\/getAppMarqueeForApp data-type=text data=" " status-code=200
 # 汽车之家：广告服务返回空 JSON（原 tiny-gif 改为 JSON 空对象）
 ^https?:\/\/adproxy\.autohome\.com\.cn\/AdvertiseService\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
@@ -62,4 +64,4 @@ DOMAIN,mobads-pre-config.cdn.bcebos.com,REJECT
 
 [MITM]
 # 只解密规则真正用到的 11 个主机
-hostname = %APPEND% ad.12306.cn, adproxy.autohome.com.cn, fcvbjbcebos.baidu.com, fc-video.cdn.bcebos.com, issuecdn.baidupcs.com, m.ctrip.com, ma-adx.ctrip.com, mobads-pre-config.cdn.bcebos.com, ndstatic.cdn.bcebos.com, pan.baidu.com, staticsns.cdn.bcebos.com
+hostname = %APPEND% ad.12306.cn, adproxy.autohome.com.cn, fcvbjbcebos.baidu.com, fc-video.cdn.bcebos.com, issuecdn.baidupcs.com, m.ctrip.com, ma-adx.ctrip.com, mobads-pre-config.cdn.bcebos.com, ndstatic.cdn.bcebos.com, pan.baidu.com, staticsns.cdn.bcebos.com, admin-app.edifier.com

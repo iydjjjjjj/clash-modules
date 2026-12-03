@@ -1,0 +1,27 @@
+#!name=DMIT 酷安去广告 Plus
+#!desc=2026-12-03 全网比对四份实现后的并集：开屏(main/init)、首页(indexV8)、信息流(dataList)、帖子详情与评论(feed) 全覆盖，另加热搜置空与链接跳转还原。脚本用 ddgksf2013（★14039，10.7 KB）。
+# 规则来源（四份实现比对）
+#   fmz200/wool_scripts Surge/module/split/partK/Coolapk.sgmodule   2026-11-11  4 条
+#   zirawell/R-Store Rule/Surge/Adblock/App/K/酷安/coolapk.sgmodule  2026-05-09  3 条 + 1 注释
+#   baiitang/Sakura Surge/Module/Coolapk.sgmodule                    2025-09-13  6 条（ddgksf 脚本）
+#   gys619/surge-tools modules/StartUpAds.sgmodule                   持续更新  含酷安 3 条
+# 差异：fmz200 脚本不处理 main/init（开屏），ddgksf 处理；故本模块用 ddgksf 覆盖更全
+
+[Map Local]
+# 热搜榜置空（三家实现一致）
+^https?:\/\/api\.coolapk\.com\/v\d\/search\?.*type=hotSearch data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[Script]
+# 开屏（main/init）
+coolapk = type=http-response, pattern=^https?:\/\/api\.coolapk\.com\/v\d\/main\/init, script-path=https://raw.githubusercontent.com/iydjjjjjj/clash-modules/main/mirror/scripts/coolapk-ddgksf.js, requires-body=true, timeout=60
+# 首页（main/indexV8）
+coolapk = type=http-response, pattern=^https?:\/\/api\.coolapk\.com\/v\d\/main\/indexV8, script-path=https://raw.githubusercontent.com/iydjjjjjj/clash-modules/main/mirror/scripts/coolapk-ddgksf.js, requires-body=true, timeout=60
+# 信息流（dataList，含 page/dataList）
+coolapk = type=http-response, pattern=^https?:\/\/api\.coolapk\.com\/v\d\/(?:main|page)\/dataList, script-path=https://raw.githubusercontent.com/iydjjjjjj/clash-modules/main/mirror/scripts/coolapk-ddgksf.js, requires-body=true, timeout=60
+# 帖子详情与评论
+coolapk = type=http-response, pattern=^https?:\/\/api\.coolapk\.com\/v\d\/feed\/(detail|replyList)\?, script-path=https://raw.githubusercontent.com/iydjjjjjj/clash-modules/main/mirror/scripts/coolapk-ddgksf.js, requires-body=true, timeout=60
+# 站内跳转中间页还原（www.coolapk.com/link?url=）
+酷安跳转 = type=http-request, pattern=^https:\/\/www\.coolapk\.com\/link.*, script-path=https://raw.githubusercontent.com/iydjjjjjj/clash-modules/main/mirror/scripts/coolapk-redirect.js, timeout=10
+
+[MITM]
+hostname = %APPEND% api.coolapk.com, www.coolapk.com

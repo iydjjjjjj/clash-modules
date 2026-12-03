@@ -1,0 +1,15 @@
+#!name=DMIT 漫步者 Edifier Connect 去广告
+#!desc=2026-12-03 全网检索结果：Edifier Connect 只有 1 条公开规则（走马灯公告接口）。来源 sve1r/Rules-For-Quantumult-X 与 gys619/StartUpAds，两份独立维护的合集里写法一致。
+# 上游证据
+#   sve1r/Rules-For-Quantumult-X Rewrite/AdBlock/StartUp.adblock
+#     ^https?://admin-app\.edifier\.com/edifier_provider/public/getAppMarqueeForApp url reject-200
+#   gys619/surge-tools modules/StartUpAds.sgmodule
+#     ^https?://admin-app\.edifier\.com/edifier_provider/public/getAppMarqueeForApp data-type=text data=" " status-code=200
+# 说明：接口路径 edifier_provider/public/getAppMarqueeForApp 语义为「App 走马灯/滚动公告」；
+#      若开屏广告不在该接口，说明它走的是 getAppStartPage 一类路径，需要抓包确认后补规则。
+
+[Map Local]
+^https?:\/\/admin-app\.edifier\.com\/edifier_provider\/public\/getAppMarqueeForApp data-type=text data=" " status-code=200
+
+[MITM]
+hostname = %APPEND% admin-app.edifier.com

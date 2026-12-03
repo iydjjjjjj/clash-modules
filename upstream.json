@@ -47,5 +47,33 @@
     "path": "mirror/GetSomeFries-HTTPDNS.Block.sgmodule",
     "source": "VirgilClyne/GetSomeFries",
     "bytes": 10878
+  },
+  {
+    "name": "gys619/StartUpAds",
+    "upstream": "https://raw.githubusercontent.com/gys619/surge-tools/main/modules/StartUpAds.sgmodule",
+    "path": "mirror/gys619-StartUpAds.sgmodule",
+    "source": "gys619/surge-tools",
+    "bytes": 72860
+  },
+  {
+    "name": "ddgksf/coolapk.js",
+    "upstream": "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/coolapk.js",
+    "path": "mirror/scripts/coolapk-ddgksf.js",
+    "source": "ddgksf2013/Scripts",
+    "bytes": 10789
+  },
+  {
+    "name": "ddgksf/12306.js",
+    "upstream": "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/12306.js",
+    "path": "mirror/scripts/12306-ddgksf.js",
+    "source": "ddgksf2013/Scripts",
+    "bytes": 1174
+  },
+  {
+    "name": "Ivy-Script/Coolapk_Redirect.js",
+    "upstream": "https://raw.githubusercontent.com/VenenoSix24/Ivy-Script/main/Loon/script/Coolapk_Redirect.js",
+    "path": "mirror/scripts/coolapk-redirect.js",
+    "source": "VenenoSix24/Ivy-Script",
+    "bytes": 369
   }
 ]
