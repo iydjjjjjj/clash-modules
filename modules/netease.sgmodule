@@ -1,0 +1,29 @@
+#!name=DMIT 网易云音乐去广告（无脚本版）
+#!desc=2026-12-04：取自 fmz200/wool_scripts partW/NetEaseCloudMusic.sgmodule（2026-11-11）的 Rule + Map Local 部分，去掉全部 Script。原因：上游 9 条脚本用 binary-body-mode=true，而 clash.md 文档只列 requires-body / timeout / argument，binary-body-mode 未文档化，ProjectClash 很可能不认（进「已跳过」或拿不到二进制正文），网易云 eapi 返回是加密二进制，脚本离了这个参数无法工作。
+# 覆盖：开屏与信息流广告接口、今日运势/商城/Beat专区/音乐收藏家、播放页乐迷团/关注/歌名下方提示、搜索页热搜与猜你喜欢、我的页红点、发现页曝光。
+# 上游要求：装完要清缓存或重装 App，广告才会消失。
+
+[Rule]
+# 广告素材与 HTTPDNS（域名层，不需要解密）
+DOMAIN,iadmusicmat.music.126.net,REJECT
+DOMAIN,iadmat.nosdn.127.net,REJECT
+DOMAIN,iadmatapk.nosdn.127.net,REJECT
+DOMAIN,httpdns.n.netease.com,REJECT
+DOMAIN,httpdns.music.163.com,REJECT
+DOMAIN,admusicpic.music.126.net,REJECT
+DOMAIN,iadmusicmatvideo.music.126.net,REJECT
+
+[Map Local]
+# 广告接口：返回空 JSON
+https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/ad data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# 今日运势、商城、Beat 专区、音乐收藏家、云贝入口、moment tab
+^https?:\/\/interface\d?\.music\.163\.com\/w?e?api\/(side-bar\/mini-program\/music-service\/account|delivery\/(batch-deliver|deliver)|moment\/tab\/info\/get|yunbei\/account\/entrance\/get) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# 播放页乐迷团、关注、歌名下方推荐、音乐应用红点、播放页提示
+^https?:\/\/interface\d?\.music\.163\.com\/eapi\/(resource\/comments?\/musiciansaid|community\/friends\/fans-group\/artist\/group\/get|user\/sub\/artist|music\/songshare\/text\/recommend\/get|mine\/applet\/redpoint|resniche\/position\/play\/new\/get) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# 搜索页热搜卡片、猜你喜欢、我的应用下方提醒
+^https?:\/\/interface\d?\.music\.163\.com\/w?e?api\/(search\/(chart|default|rcmd\/keyword|specialkeyword)|resource-exposure\/|activity\/bonus\/playpage\/time\/query) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# 直播入口、链接位、iOS 版本提示、评论区 banner
+^https?:\/\/interface\d?\.music\.163\.com\/eapi\/(mlivestream\/entrance\/playpage|link\/(position\/show\/strategy|scene\/show)|ios\/version|v\d\/content\/exposure\/comment\/banner) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% ipv4.music.163.com, interface.music.163.com, interface3.music.163.com, interface9.music.163.com
