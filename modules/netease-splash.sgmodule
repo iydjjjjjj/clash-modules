@@ -1,0 +1,37 @@
+#!name=DMIT 网易云音乐去开屏（URL Rewrite 版）
+#!desc=2026-12-04：针对『开屏广告仍在』。规则取自 YUANCHUANYING/surge netease-music-splash-adblock.sgmodule（2026-11-06）与 madswaord/surgejourney Remove_splash_screen_ads，把上游的 URL-REGEX 规则改写成 clash.md 文档化的 [URL Rewrite] - reject：URL-REGEX 属于 Surge 规则类型，Mihomo/ProjectClash 的 rules 只按域名匹配，URL 级匹配只能落在 URL Rewrite 段。
+# 上游警告：切勿整域 REJECT ipv4.music.163.com / interface*.music.163.com，会导致播放、登录全挂。
+# 生效后如仍闪一次旧开屏：属 App 本地素材缓存，强杀重开或清缓存。
+
+[Rule]
+# 开屏/信息流广告素材（图片、短视频、APK）——域名层，不需要解密
+DOMAIN,iadmusicmat.music.126.net,REJECT
+DOMAIN,iadmusicmatvideo.music.126.net,REJECT
+DOMAIN,iadmat.nosdn.127.net,REJECT
+DOMAIN,iadmatapk.nosdn.127.net,REJECT
+# 网易广告网关 / 广告位 / 曝光监测
+DOMAIN,iad.g.163.com,REJECT
+DOMAIN,iad.service.163.org,REJECT
+DOMAIN,bdlog.tanx.com,REJECT
+# 广告配置与 HTTPDNS
+DOMAIN,admusicpic.music.126.net,REJECT
+DOMAIN,httpdns.n.netease.com,REJECT
+DOMAIN,httpdns.music.163.com,REJECT
+
+[URL Rewrite]
+# 开屏广告下发/配置/预取/loading 位/曝光上报：三个主机形态全覆盖
+# (x)?e?api/ad 同时命中 /api/ad、/eapi/ad、/xapi/ad、/xeapi/ad，以及 /eapi/adx 等广告交易接口
+^https?:\/\/interface[0-9]*\.music\.163\.com\/(x)?e?api\/ad - reject
+^https?:\/\/ipv4\.music\.163\.com\/(x)?e?api\/ad - reject
+^https?:\/\/music\.163\.com\/(x)?e?api\/ad - reject
+# 启动时「免流量领 VIP」弹窗
+^https?:\/\/interface[0-9]*\.music\.163\.com\/(x)?e?api\/sp\/flow\/popup - reject
+
+[Map Local]
+# 首页卡片类（明文 JSON，用置空代替 reject，避免客户端重试）
+^https?:\/\/interface\d?\.music\.163\.com\/w?e?api\/(side-bar\/mini-program\/music-service\/account|delivery\/(batch-deliver|deliver)|moment\/tab\/info\/get|yunbei\/account\/entrance\/get) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/interface\d?\.music\.163\.com\/w?e?api\/(search\/(chart|default|rcmd\/keyword|specialkeyword)|resource-exposure\/|activity\/bonus\/playpage\/time\/query) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/interface\d?\.music\.163\.com\/eapi\/(mlivestream\/entrance\/playpage|link\/(position\/show\/strategy|scene\/show)|ios\/version|v\d\/content\/exposure\/comment\/banner) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% interface.music.163.com, interface1.music.163.com, interface3.music.163.com, interface9.music.163.com, ipv4.music.163.com, music.163.com
