@@ -4,7 +4,7 @@
     "upstream": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/blockAds.module",
     "path": "mirror/blockAds.module",
     "source": "fmz200/wool_scripts (Surge)",
-    "bytes": 455735
+    "bytes": 455551
   },
   {
     "name": "fmz200/coolapk.js",
